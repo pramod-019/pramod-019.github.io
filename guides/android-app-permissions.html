@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android App Permissions Explained | Rai Tech Labs</title>
+  <meta name="description" content="A clear guide to how Android runtime permissions, one-time access, approximate location, permission auto-reset, and special app access protect your privacy.">
+  <meta name="theme-color" content="#080b18">
+  <link rel="canonical" href="https://pramod-019.github.io/guides/android-app-permissions.html">
+  <meta property="og:title" content="Android App Permissions Explained | Rai Tech Labs">
+  <meta property="og:description" content="How Android permission prompts work and how developers and users should think about least-privilege access.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pramod-019.github.io/guides/android-app-permissions.html">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Rai Tech Labs home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Rai Tech Labs<small>Technology &amp; Innovation</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks" type="button">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/#apps">Our Apps</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a class="button button-primary button-small" href="https://play.google.com/store/apps/details?id=com.manager.notifyvault" target="_blank" rel="noopener noreferrer">Explore ORBYNIQ ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/guides/">Guides</a> <span>/</span> <span>App Permissions</span>
+      </nav>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> APP DEVELOPMENT</div>
+      <h1>Android App Permissions Explained</h1>
+      <p class="lead">Every permission prompt is a conversation between an app and the user. Understanding the three main categories of Android permissions helps you make faster, safer decisions — and helps developers build apps people actually trust.</p>
+      <div class="article-meta">
+        <span>By Rai Tech Labs</span>
+        <span>Updated December 2026</span>
+        <span>7 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-compact">
+    <div class="container article-wrap">
+      <article class="article-body">
+        <div class="toc-box">
+          <strong>In this guide</strong>
+          <ol>
+            <li><a href="#categories">The three types of Android permissions</a></li>
+            <li><a href="#runtime">How runtime permission prompts work</a></li>
+            <li><a href="#modern-protections">One-time grants, approximate location, and auto-reset</a></li>
+            <li><a href="#developer-principles">Least-privilege design for Android developers</a></li>
+            <li><a href="#audit">How to audit permissions in Privacy Dashboard</a></li>
+          </ol>
+        </div>
+
+        <h2 id="categories">1. The three types of Android permissions</h2>
+        <p>Not all permissions carry the same level of risk. Android divides them into three tiers so the system does not interrupt you for low-risk capabilities while still guarding sensitive data:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission Type</th>
+                <th>Examples</th>
+                <th>How it is granted</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Normal</strong></td>
+                <td>Internet access, vibration, wake lock, network state</td>
+                <td>Granted automatically at install time; minimal privacy impact.</td>
+              </tr>
+              <tr>
+                <td><strong>Runtime (Dangerous)</strong></td>
+                <td>Camera, microphone, contacts, precise location, notifications (Android 13+)</td>
+                <td>Requires an explicit pop-up prompt when the user triggers a related feature.</td>
+              </tr>
+              <tr>
+                <td><strong>Special App Access</strong></td>
+                <td>Notification Access, Display over other apps, All files access, Accessibility</td>
+                <td>Requires navigating into a dedicated Settings toggle after reading a system warning.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="runtime">2. How runtime permission prompts work</h2>
+        <p>On older Android versions (prior to Android 6.0), users had to accept an all-or-nothing list of permissions before installing an app. Modern Android uses <strong>runtime permissions</strong> instead:</p>
+        <ul>
+          <li>Apps should request access <em>in context</em> — for example, asking for the Camera only when you tap the scan button, not on first launch.</li>
+          <li>You can say <strong>Don't allow</strong> and continue using the rest of the app that does not depend on that capability.</li>
+          <li>If you deny a permission twice, Android stops showing the system dialog so an app cannot repeatedly nag you. You can still grant it manually in <strong>App info → Permissions</strong> if you change your mind.</li>
+        </ul>
+
+        <h2 id="modern-protections">3. Modern privacy protections built into Android</h2>
+        <p>Recent releases of Android added thoughtful defaults so users do not have to micromanage every setting:</p>
+        <ul>
+          <li><strong>"Only this time" grants:</strong> For Camera, Microphone, and Location, you can grant temporary access for a single session. Once you close the app, the permission expires automatically.</li>
+          <li><strong>Approximate vs. precise location:</strong> Weather and store-finder apps rarely need your exact street address. Choosing <em>Approximate</em> lets them work within a broad neighborhood area.</li>
+          <li><strong>Auto-reset for unused apps:</strong> If you leave an app unopened for several months, Android automatically revokes its runtime permissions until you open it again.</li>
+          <li><strong>Photo Picker:</strong> On Android 13+, apps can let you select one or two specific photos without ever gaining access to your entire photo library.</li>
+        </ul>
+
+        <h2 id="developer-principles">4. Least-privilege design for Android developers</h2>
+        <p>At Rai Tech Labs, we follow a straightforward rule when designing Android apps: <strong>ask only for what a feature clearly needs, and explain why before asking.</strong></p>
+        <p>Good permission hygiene benefits both users and developers:</p>
+        <ul>
+          <li>Users are far more likely to grant a permission when a short, honest explanation appears before the system dialog.</li>
+          <li>Using system pickers and intents (such as the Photo Picker or Share Sheet) avoids unnecessary permission requests entirely.</li>
+          <li>Apps should degrade gracefully when optional permissions are denied instead of crashing or blocking unrelated screens.</li>
+        </ul>
+
+        <h2 id="audit">5. How to audit permissions in Privacy Dashboard</h2>
+        <p>If you want to see which apps accessed sensitive data over the last 24 hours or 7 days:</p>
+        <ol>
+          <li>Open <strong>Settings</strong>.</li>
+          <li>Tap <strong>Security &amp; privacy</strong> → <strong>Privacy</strong> → <strong>Privacy dashboard</strong>.</li>
+          <li>Select <strong>Location</strong>, <strong>Camera</strong>, or <strong>Microphone</strong> to inspect a timeline of recent access.</li>
+          <li>Tap any entry to change its permission setting immediately.</li>
+        </ol>
+
+        <div class="callout tip">
+          <strong>Remember:</strong> Educational apps and utility tools should still respect your privacy. Always be suspicious if a simple app demands Contacts, SMS, or Call Logs without a clear reason.
+        </div>
+
+        <div class="related-box">
+          <h3>Continue learning</h3>
+          <div class="related-links">
+            <a href="/guides/notification-access.html"><span>Privacy &amp; Permissions</span>What Does Notification Access Allow on Android? →</a>
+            <a href="/guides/android-digital-privacy-checklist.html"><span>Digital Privacy</span>Android Digital Privacy Checklist →</a>
+            <a href="/guides/android-notification-history.html"><span>Android Basics</span>Understanding Android Notification History →</a>
+            <a href="/guides/"><span>All Guides</span>Browse the full Android guides library →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">R</span><span>Rai Tech Labs<small>Technology &amp; Innovation</small></span></a>
+        <p>Independent Android apps and practical, clearly written technology guides.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="/">Home</a>
+          <a href="/#apps">Our Apps</a>
+          <a href="/guides/">Android Guides</a>
+          <a href="/about.html">About Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Support</h4>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© <span class="js-year"></span> Rai Tech Labs. All rights reserved.</div></div>
+  </footer>
+  <script src="/site.js"></script>
+</body>
+</html>

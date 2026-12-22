@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding Android Notification History | Rai Tech Labs</title>
+  <meta name="description" content="Learn how Android's built-in Notification History works, how to enable it on Pixel and Samsung devices, how long alerts stay saved, and why dismissed alerts sometimes cannot be recovered.">
+  <meta name="theme-color" content="#080b18">
+  <link rel="canonical" href="https://pramod-019.github.io/guides/android-notification-history.html">
+  <meta property="og:title" content="Understanding Android Notification History | Rai Tech Labs">
+  <meta property="og:description" content="Where notification history lives on Android, how to turn it on, manufacturer differences, and key limitations.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pramod-019.github.io/guides/android-notification-history.html">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Rai Tech Labs home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Rai Tech Labs<small>Technology &amp; Innovation</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks" type="button">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/#apps">Our Apps</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a class="button button-primary button-small" href="https://play.google.com/store/apps/details?id=com.manager.notifyvault" target="_blank" rel="noopener noreferrer">Explore ORBYNIQ ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/guides/">Guides</a> <span>/</span> <span>Android Notification History</span>
+      </nav>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> ANDROID BASICS</div>
+      <h1>Understanding Android Notification History</h1>
+      <p class="lead">Accidentally swiping away an important message or delivery update is one of the most common smartphone annoyances. Here is how Android's built-in Notification History works, how to turn it on, and what it cannot recover.</p>
+      <div class="article-meta">
+        <span>By Rai Tech Labs</span>
+        <span>Updated December 2026</span>
+        <span>6 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-compact">
+    <div class="container article-wrap">
+      <article class="article-body">
+        <div class="toc-box">
+          <strong>In this guide</strong>
+          <ol>
+            <li><a href="#what-it-is">What Notification History actually does</a></li>
+            <li><a href="#enable">How to turn it on (Pixel, Stock Android &amp; Samsung)</a></li>
+            <li><a href="#limits">Important limitations you should know</a></li>
+            <li><a href="#recover-before">Can you recover a notification dismissed before enabling it?</a></li>
+            <li><a href="#third-party">Built-in history vs. dedicated notification managers</a></li>
+            <li><a href="#faq">Frequently asked questions</a></li>
+          </ol>
+        </div>
+
+        <h2 id="what-it-is">1. What Notification History actually does</h2>
+        <p>Introduced as a mainstream user-facing feature in <strong>Android 11</strong>, Notification History is a rolling system log of recent alerts delivered to your phone. When enabled, Android keeps a local record of:</p>
+        <ul>
+          <li><strong>Recently dismissed notifications</strong> — alerts you swiped away or cleared with "Clear all."</li>
+          <li><strong>Snoozed notifications</strong> — alerts temporarily hidden until a later time.</li>
+          <li><strong>Grouped alerts from the last 24 hours</strong> — organized by app so you can spot patterns or noisy senders.</li>
+        </ul>
+        <p>By default, Notification History is <strong>turned off</strong> on most devices for privacy and clutter reasons. Until you toggle it on, Android does not retain a browsable list of dismissed alerts.</p>
+
+        <h2 id="enable">2. How to turn it on</h2>
+        <p>Menu labels vary slightly depending on your phone brand and Android version, but the setting is usually found within two or three taps:</p>
+
+        <h3>On Google Pixel and Stock Android (Android 11–15)</h3>
+        <ol>
+          <li>Open the <strong>Settings</strong> app.</li>
+          <li>Tap <strong>Notifications</strong>.</li>
+          <li>Tap <strong>Notification history</strong>.</li>
+          <li>Toggle <strong>Use notification history</strong> to <strong>On</strong>.</li>
+        </ol>
+        <p>Once enabled, you can also reach it quickly when at least one alert is in your shade by tapping <strong>History</strong> at the bottom of the notification panel.</p>
+
+        <h3>On Samsung Galaxy (One UI)</h3>
+        <ol>
+          <li>Open <strong>Settings</strong>.</li>
+          <li>Go to <strong>Notifications</strong> → <strong>Advanced settings</strong>.</li>
+          <li>Tap <strong>Notification history</strong>.</li>
+          <li>Switch the toggle <strong>On</strong>.</li>
+        </ol>
+
+        <h3>On other Android brands</h3>
+        <p>On OnePlus (OxygenOS), Xiaomi (HyperOS/MIUI), Motorola, and Realme devices, try using the search bar at the top of <strong>Settings</strong> and typing <code>Notification history</code>. If no result appears, that manufacturer's software skin may have removed the built-in shortcut.</p>
+
+        <div class="callout tip">
+          <strong>Tip:</strong> On some Android versions, enabling Notification History right after setting up a new phone ensures you are covered before an accidental swipe happens.
+        </div>
+
+        <h2 id="limits">3. Important limitations you should know</h2>
+        <p>Built-in Notification History is convenient, but it is designed to be lightweight rather than an archive:</p>
+        <ul>
+          <li><strong>Short retention window:</strong> Android's native history only keeps roughly 24 hours of recent entries before older alerts roll off automatically.</li>
+          <li><strong>No full-text search:</strong> On most devices you have to scroll chronologically or expand individual apps manually.</li>
+          <li><strong>Text truncation:</strong> Very long emails or multi-paragraph messages are often shortened to whatever the source app placed in its notification summary.</li>
+          <li><strong>No permanent media recovery:</strong> Images, voice notes, or attachments previewed inside a notification are not permanently backed up by the log.</li>
+          <li><strong>Ongoing system alerts excluded:</strong> Persistent foreground notifications (like active media players or timers) may behave differently from regular alerts.</li>
+        </ul>
+
+        <h2 id="recover-before">4. Can you recover a notification dismissed before enabling it?</h2>
+        <p><strong>No.</strong> Neither Android's built-in Notification History nor any third-party app can retroactively reconstruct a notification that was received and dismissed <em>before</em> history recording or notification access was enabled.</p>
+        <p>For security reasons, Android discards dismissed notification payloads unless a listener service was explicitly granted permission to observe them at the moment they arrived. If you are missing an important message, your best option is to open the original app directly (for example, your SMS inbox, banking app, or email client).</p>
+
+        <h2 id="third-party">5. Built-in history vs. dedicated notification managers</h2>
+        <p>Depending on how you use your phone, the built-in 24-hour log may be plenty — or you may want extra organization tools. Here is a practical comparison:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Android Built-In History</th>
+                <th>Dedicated Notification App (e.g. ORBYNIQ)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Retention period</td>
+                <td>Usually ~24 hours</td>
+                <td>Configurable storage management</td>
+              </tr>
+              <tr>
+                <td>Search &amp; filters</td>
+                <td>Limited / manual scrolling</td>
+                <td>Keyword search, app filters, categories</td>
+              </tr>
+              <tr>
+                <td>Pinning important alerts</td>
+                <td>Not available</td>
+                <td>Pin key notifications to review later</td>
+              </tr>
+              <tr>
+                <td>Extra permissions required</td>
+                <td>None (built into OS)</td>
+                <td>Requires user-granted Notification Access</td>
+              </tr>
+              <tr>
+                <td>Recovers pre-install alerts?</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If you choose to use a third-party app like <a href="https://play.google.com/store/apps/details?id=com.manager.notifyvault" target="_blank" rel="noopener noreferrer">ORBYNIQ</a>, review what data the app needs and read our companion guide on <a href="/guides/notification-access.html">what Notification Access allows on Android</a> before granting permission.</p>
+
+        <h2 id="faq">6. Frequently asked questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Does Notification History work when Do Not Disturb is on?</summary>
+            <p>In most cases, yes — notifications delivered silently during Do Not Disturb still appear in Notification History once enabled, unless an app is completely blocked from posting notifications.</p>
+          </details>
+          <details>
+            <summary>Does turning on Notification History drain my battery?</summary>
+            <p>No noticeable impact. The operating system already processes every notification to show it in your shade; keeping a small rolling text log adds negligible overhead.</p>
+          </details>
+          <details>
+            <summary>Can I clear entries from Notification History?</summary>
+            <p>Toggling Notification History off and back on clears the native list on most Android versions. Some devices also allow swiping away individual recent entries.</p>
+          </details>
+        </div>
+
+        <div class="related-box">
+          <h3>Continue learning</h3>
+          <div class="related-links">
+            <a href="/guides/notification-access.html"><span>Privacy &amp; Permissions</span>What Does Notification Access Allow on Android? →</a>
+            <a href="/guides/android-battery-optimization-notifications.html"><span>Troubleshooting</span>Fixing Delayed or Missing Notifications →</a>
+            <a href="/guides/managing-otp-notifications.html"><span>Security</span>Managing OTP &amp; Verification Codes Safely →</a>
+            <a href="/guides/"><span>All Guides</span>Browse the full Android guides library →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">R</span><span>Rai Tech Labs<small>Technology &amp; Innovation</small></span></a>
+        <p>Independent Android apps and practical, clearly written technology guides.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="/">Home</a>
+          <a href="/#apps">Our Apps</a>
+          <a href="/guides/">Android Guides</a>
+          <a href="/about.html">About Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Support</h4>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© <span class="js-year"></span> Rai Tech Labs. All rights reserved.</div></div>
+  </footer>
+  <script src="/site.js"></script>
+</body>
+</html>

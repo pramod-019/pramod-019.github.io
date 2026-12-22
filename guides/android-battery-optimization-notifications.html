@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixing Delayed or Missing Notifications Caused by Battery Optimization | Rai Tech Labs</title>
+  <meta name="description" content="Learn why Android Doze Mode and manufacturer battery savers delay notifications, and how to fix missing alerts on Pixel, Samsung, OnePlus, and Xiaomi devices.">
+  <meta name="theme-color" content="#080b18">
+  <link rel="canonical" href="https://pramod-019.github.io/guides/android-battery-optimization-notifications.html">
+  <meta property="og:title" content="Fixing Delayed or Missing Notifications Caused by Battery Optimization | Rai Tech Labs">
+  <meta property="og:description" content="Step-by-step troubleshooting for delayed messages and silenced background apps across Android brands.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pramod-019.github.io/guides/android-battery-optimization-notifications.html">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Rai Tech Labs home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Rai Tech Labs<small>Technology &amp; Innovation</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks" type="button">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/#apps">Our Apps</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a class="button button-primary button-small" href="https://play.google.com/store/apps/details?id=com.manager.notifyvault" target="_blank" rel="noopener noreferrer">Explore ORBYNIQ ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/guides/">Guides</a> <span>/</span> <span>Battery Optimization</span>
+      </nav>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> TROUBLESHOOTING</div>
+      <h1>Fixing Delayed or Missing Notifications Caused by Battery Optimization</h1>
+      <p class="lead">If messages only rush in the moment you unlock your phone, aggressive power-saving rules are usually the culprit. Here is how to exempt essential apps without ruining your battery life.</p>
+      <div class="article-meta">
+        <span>By Rai Tech Labs</span>
+        <span>Updated December 2026</span>
+        <span>6 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-compact">
+    <div class="container article-wrap">
+      <article class="article-body">
+        <div class="toc-box">
+          <strong>In this guide</strong>
+          <ol>
+            <li><a href="#why">Why battery optimization delays notifications</a></li>
+            <li><a href="#quick-check">First check: notifications, DND, and data saver</a></li>
+            <li><a href="#by-brand">Exact steps by phone brand (Pixel, Samsung, OnePlus, Xiaomi)</a></li>
+            <li><a href="#balance">Keeping battery life healthy</a></li>
+          </ol>
+        </div>
+
+        <h2 id="why">1. Why battery optimization delays notifications</h2>
+        <p>Android includes a built-in power-saving mechanism called <strong>Doze Mode</strong>. When your screen stays off and your phone sits still, the system pauses background network activity and defers non-urgent tasks into brief maintenance windows.</p>
+        <p>On top of Android's standard Doze Mode, many phone makers add custom "battery cleanup" or "deep sleep" features that completely stop apps from running in the background if you have not opened them recently. That helps battery life for games and shopping apps — but it breaks alarms, chat apps, reminders, and notification listeners.</p>
+
+        <h2 id="quick-check">2. Quick sanity check before changing battery settings</h2>
+        <ul>
+          <li>Confirm the app has permission to post notifications (<strong>App info → Notifications → Allow notifications</strong>).</li>
+          <li>Make sure <strong>Do Not Disturb</strong> or a Focus/Bedtime mode is not silencing alerts.</li>
+          <li>Check that <strong>Data Saver</strong> is not restricting background mobile data for the app.</li>
+          <li>Verify the app has not been <strong>Force Stopped</strong> — force-stopping an app keeps it completely paused until you open it again manually.</li>
+        </ul>
+
+        <h2 id="by-brand">3. Exact steps by phone brand</h2>
+
+        <h3>Google Pixel &amp; Stock Android</h3>
+        <ol>
+          <li>Open <strong>Settings</strong> → <strong>Apps</strong> → <strong>See all apps</strong>.</li>
+          <li>Select the app with delayed alerts.</li>
+          <li>Tap <strong>App battery usage</strong>.</li>
+          <li>Choose <strong>Unrestricted</strong> (instead of Optimized or Restricted).</li>
+        </ol>
+
+        <h3>Samsung Galaxy (One UI)</h3>
+        <ol>
+          <li>Open <strong>Settings</strong> → <strong>Apps</strong> → select the app → <strong>Battery</strong> → choose <strong>Unrestricted</strong>.</li>
+          <li>Next, go to <strong>Settings</strong> → <strong>Device care</strong> → <strong>Battery</strong> → <strong>Background usage limits</strong>.</li>
+          <li>Tap <strong>Never auto sleeping apps</strong> and add the app using the <strong>+</strong> icon.</li>
+        </ol>
+
+        <h3>OnePlus (OxygenOS) &amp; Realme / OPPO</h3>
+        <ol>
+          <li>Long-press the app icon → <strong>App info</strong> → <strong>Battery usage</strong>.</li>
+          <li>Enable <strong>Allow background activity</strong> (and <strong>Allow auto-launch</strong> if listed).</li>
+          <li>If alerts still stop after a restart, open the Recent Apps view and lock the app card.</li>
+        </ol>
+
+        <h3>Xiaomi / Redmi / POCO (HyperOS &amp; MIUI)</h3>
+        <ol>
+          <li>Open <strong>Settings</strong> → <strong>Apps</strong> → <strong>Manage apps</strong> → select the app.</li>
+          <li>Enable <strong>Autostart</strong>.</li>
+          <li>Tap <strong>Battery saver</strong> and choose <strong>No restrictions</strong>.</li>
+        </ol>
+
+        <div class="callout tip">
+          <strong>Only exempt what matters:</strong> You do not need to set every app to Unrestricted. Stick to messaging apps, email, calendars, smartwatches, and utility apps that genuinely depend on real-time background delivery.
+        </div>
+
+        <h2 id="balance">4. Keeping battery life healthy</h2>
+        <p>Exempting 3–6 essential apps usually has a negligible impact on daily battery life. Avoid installing third-party "RAM booster" or "task killer" apps — they actually force Android to reload apps from scratch, which wastes more battery while causing missed notifications.</p>
+
+        <div class="related-box">
+          <h3>Continue learning</h3>
+          <div class="related-links">
+            <a href="/guides/android-notification-history.html"><span>Android Basics</span>Understanding Android Notification History →</a>
+            <a href="/guides/android-app-permissions.html"><span>App Development</span>Android App Permissions Explained →</a>
+            <a href="/guides/notification-access.html"><span>Privacy &amp; Permissions</span>What Does Notification Access Allow? →</a>
+            <a href="/guides/"><span>All Guides</span>Browse the full Android guides library →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">R</span><span>Rai Tech Labs<small>Technology &amp; Innovation</small></span></a>
+        <p>Independent Android apps and practical, clearly written technology guides.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="/">Home</a>
+          <a href="/#apps">Our Apps</a>
+          <a href="/guides/">Android Guides</a>
+          <a href="/about.html">About Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Support</h4>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© <span class="js-year"></span> Rai Tech Labs. All rights reserved.</div></div>
+  </footer>
+  <script src="/site.js"></script>
+</body>
+</html>
