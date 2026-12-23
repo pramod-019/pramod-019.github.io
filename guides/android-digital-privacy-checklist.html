@@ -6,6 +6,7 @@
   <title>A Practical Android Digital Privacy Checklist | Rai Tech Labs</title>
   <meta name="description" content="A 10-minute Android privacy and security checklist covering lock-screen notifications, app permissions, Play Protect, advertising ID, and account recovery.">
   <meta name="theme-color" content="#080b18">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="https://pramod-019.github.io/guides/android-digital-privacy-checklist.html">
   <meta property="og:title" content="A Practical Android Digital Privacy Checklist | Rai Tech Labs">
   <meta property="og:description" content="Ten simple settings to review once or twice a year to keep your Android phone private and secure.">
@@ -27,6 +28,7 @@
         <a href="/">Home</a>
         <a href="/#apps">Our Apps</a>
         <a href="/guides/" class="active">Guides</a>
+        <a href="/tools/android-settings-finder.html">Tools</a>
         <a href="/about.html">About</a>
         <a href="/contact.html">Contact</a>
         <a class="button button-primary button-small" href="https://play.google.com/store/apps/details?id=com.manager.notifyvault" target="_blank" rel="noopener noreferrer">Explore ORBYNIQ ↗</a>
@@ -53,6 +55,24 @@
   <main class="section-compact">
     <div class="container article-wrap">
       <article class="article-body">
+        <div class="checklist-panel" aria-label="Interactive privacy progress tracker">
+          <div class="checklist-header">
+            <span>Track your progress (saved in your browser)</span>
+            <span id="checklistCount">0 / 7 completed</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="checklistFill"></div></div>
+          <div class="checklist-items" id="checklistItems">
+            <label class="checklist-item"><input type="checkbox" data-check="1"><span>Screen lock &amp; hidden lock-screen notifications configured</span></label>
+            <label class="checklist-item"><input type="checkbox" data-check="2"><span>Unused apps uninstalled</span></label>
+            <label class="checklist-item"><input type="checkbox" data-check="3"><span>Special App Access audited</span></label>
+            <label class="checklist-item"><input type="checkbox" data-check="4"><span>Privacy Dashboard &amp; Location settings reviewed</span></label>
+            <label class="checklist-item"><input type="checkbox" data-check="5"><span>Google Advertising ID reset or deleted</span></label>
+            <label class="checklist-item"><input type="checkbox" data-check="6"><span>Play Protect &amp; system security updates checked</span></label>
+            <label class="checklist-item"><input type="checkbox" data-check="7"><span>Encrypted backups &amp; Find My Device verified</span></label>
+          </div>
+          <button type="button" class="checklist-reset" id="checklistReset">Reset checklist</button>
+        </div>
+
         <h2>1. Lock down your screen lock &amp; notifications</h2>
         <ul>
           <li>Use a strong 6-digit PIN or alphanumeric password alongside fingerprint or face unlock.</li>
@@ -122,6 +142,7 @@
           <a href="/">Home</a>
           <a href="/#apps">Our Apps</a>
           <a href="/guides/">Android Guides</a>
+          <a href="/tools/android-settings-finder.html">Settings Finder</a>
           <a href="/about.html">About Us</a>
         </div>
         <div class="footer-col">
@@ -135,5 +156,44 @@
     <div class="footer-bottom"><div class="container">© <span class="js-year"></span> Rai Tech Labs. All rights reserved.</div></div>
   </footer>
   <script src="/site.js"></script>
+  <script>
+    const KEY = "rtl_privacy_checklist_v1";
+    const boxes = document.querySelectorAll('#checklistItems input[type="checkbox"]');
+    const countEl = document.getElementById("checklistCount");
+    const fillEl = document.getElementById("checklistFill");
+    const resetBtn = document.getElementById("checklistReset");
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; }
+    }
+    function saveState(state) {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    }
+    function updateUI() {
+      let done = 0;
+      boxes.forEach(box => {
+        box.closest(".checklist-item").classList.toggle("done", box.checked);
+        if (box.checked) done++;
+      });
+      countEl.textContent = `${done} / ${boxes.length} completed`;
+      fillEl.style.width = `${Math.round((done / boxes.length) * 100)}%`;
+    }
+
+    const state = loadState();
+    boxes.forEach(box => {
+      box.checked = Boolean(state[box.dataset.check]);
+      box.addEventListener("change", () => {
+        state[box.dataset.check] = box.checked;
+        saveState(state);
+        updateUI();
+      });
+    });
+    resetBtn.addEventListener("click", () => {
+      boxes.forEach(box => { box.checked = false; });
+      saveState({});
+      updateUI();
+    });
+    updateUI();
+  </script>
 </body>
 </html>

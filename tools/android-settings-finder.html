@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android Settings Finder Tool | Rai Tech Labs</title>
+  <meta name="description" content="Find the exact Android settings path for Notification History, Notification Access, Battery Optimization, Lock-Screen Privacy, and Permissions on Pixel, Samsung, OnePlus, Xiaomi, and Motorola.">
+  <meta name="theme-color" content="#080b18">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://pramod-019.github.io/tools/android-settings-finder.html">
+  <meta property="og:title" content="Android Settings Finder Tool | Rai Tech Labs">
+  <meta property="og:description" content="Select your phone brand and setting to get instant step-by-step Android navigation paths.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pramod-019.github.io/tools/android-settings-finder.html">
+  <link rel="stylesheet" href="/styles.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4125267713715180"
+     crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Android Settings Finder",
+    "url": "https://pramod-019.github.io/tools/android-settings-finder.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "description": "Interactive menu-path lookup for Android notification, permission, privacy, and battery settings across popular phone brands.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Rai Tech Labs",
+      "url": "https://pramod-019.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Rai Tech Labs home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Rai Tech Labs<small>Technology &amp; Innovation</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks" type="button">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/#apps">Our Apps</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/android-settings-finder.html" class="active">Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a class="button button-primary button-small" href="https://play.google.com/store/apps/details?id=com.manager.notifyvault" target="_blank" rel="noopener noreferrer">Explore ORBYNIQ ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <span>Tools</span> <span>/</span> <span>Android Settings Finder</span>
+      </nav>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> INTERACTIVE TOOL</div>
+      <h1>Android <span class="gradient-text">Settings Finder.</span></h1>
+      <p class="lead">Phone makers move the same Android settings into different menus. Pick your phone brand and the setting you need to get the exact navigation path — with zero data leaving your browser.</p>
+    </div>
+  </header>
+
+  <main class="section-compact">
+    <div class="container article-wrap">
+      <section class="tool-card" aria-label="Android Settings Finder tool">
+        <div class="tool-controls">
+          <div class="tool-field">
+            <label for="brandSelect">1. Phone Brand / UI</label>
+            <select id="brandSelect" class="tool-select">
+              <option value="pixel">Google Pixel / Stock Android</option>
+              <option value="samsung">Samsung Galaxy (One UI)</option>
+              <option value="oneplus">OnePlus / OPPO / Realme</option>
+              <option value="xiaomi">Xiaomi / Redmi / POCO (HyperOS / MIUI)</option>
+              <option value="motorola">Motorola (My UX / Hello UI)</option>
+            </select>
+          </div>
+          <div class="tool-field">
+            <label for="taskSelect">2. Setting You Want to Find</label>
+            <select id="taskSelect" class="tool-select">
+              <option value="history">Notification History</option>
+              <option value="access">Notification Access (Special App Access)</option>
+              <option value="battery">Disable Battery Optimization (Fix Delayed Alerts)</option>
+              <option value="lockscreen">Hide Sensitive Lock-Screen Content</option>
+              <option value="dashboard">Privacy Dashboard &amp; Permissions</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tool-result" id="toolResult" aria-live="polite">
+          <h3 id="resultTitle">Notification History — Google Pixel / Stock Android</h3>
+          <div class="path-badge" id="resultPath">Settings → Notifications → Notification history</div>
+          <ol id="resultSteps"></ol>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <button type="button" class="button button-secondary button-small" id="copyPathBtn">Copy path</button>
+            <a class="text-link" id="resultGuideLink" href="/guides/android-notification-history.html">Read the full guide →</a>
+          </div>
+          <p class="tool-note" id="resultNote"></p>
+        </div>
+      </section>
+
+      <article class="article-body">
+        <h2>Can't find an exact menu label?</h2>
+        <p>Android manufacturers occasionally rename settings between software updates. If a path looks slightly different on your device, open the <strong>Settings</strong> app and use the <strong>search bar at the top</strong> with the core keyword (such as <code>notification history</code>, <code>special app access</code>, or <code>battery</code>).</p>
+        <p>Spotted a renamed menu on your phone? Let us know on our <a href="/contact.html">Contact page</a> and we will update this tool for everyone.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">R</span><span>Rai Tech Labs<small>Technology &amp; Innovation</small></span></a>
+        <p>Independent Android apps and practical, clearly written technology guides.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="/">Home</a>
+          <a href="/#apps">Our Apps</a>
+          <a href="/guides/">Android Guides</a>
+          <a href="/tools/android-settings-finder.html">Settings Finder</a>
+          <a href="/about.html">About Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Support</h4>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© <span class="js-year"></span> Rai Tech Labs. All rights reserved.</div></div>
+  </footer>
+  <script src="/site.js"></script>
+  <script>
+    const DATA = {
+      history: {
+        title: "Notification History",
+        guide: "/guides/android-notification-history.html",
+        guideLabel: "Read the Notification History guide →",
+        brands: {
+          pixel: {
+            label: "Google Pixel / Stock Android",
+            path: "Settings → Notifications → Notification history",
+            steps: ["Open the Settings app.", "Tap Notifications.", "Tap Notification history.", "Switch Use notification history to On."],
+            note: "Available on Android 11 and newer. Keeps roughly the last 24 hours of alerts."
+          },
+          samsung: {
+            label: "Samsung Galaxy (One UI)",
+            path: "Settings → Notifications → Advanced settings → Notification history",
+            steps: ["Open Settings.", "Tap Notifications → Advanced settings.", "Tap Notification history.", "Toggle the switch to On."],
+            note: "Samsung also lets you tap a Notification history shortcut at the bottom of your shade when alerts are present."
+          },
+          oneplus: {
+            label: "OnePlus / OPPO / Realme",
+            path: "Settings → Notifications & status bar → More settings → Notification history",
+            steps: ["Open Settings.", "Go to Notifications & status bar.", "Tap More settings → Notification history.", "Toggle Notification history On."],
+            note: "On some older OxygenOS/ColorOS builds, use Settings search and type 'Notification history'."
+          },
+          xiaomi: {
+            label: "Xiaomi / Redmi / POCO (HyperOS / MIUI)",
+            path: "Settings → Search: 'Notification history'",
+            steps: ["Open Settings and tap the top search bar.", "Type 'Notification history'.", "If your HyperOS/MIUI build exposes it, tap the result and enable it.", "Note: some regional MIUI builds omit this built-in shortcut."],
+            note: "If missing, consider checking whether your device supports notification history via Android activity shortcuts or a dedicated notification manager."
+          },
+          motorola: {
+            label: "Motorola (My UX / Hello UI)",
+            path: "Settings → Notifications → Notification history",
+            steps: ["Open Settings.", "Tap Notifications.", "Tap Notification history.", "Toggle Use notification history On."],
+            note: "Motorola closely follows stock Android menu layouts."
+          }
+        }
+      },
+      access: {
+        title: "Notification Access",
+        guide: "/guides/notification-access.html",
+        guideLabel: "Read the Notification Access guide →",
+        brands: {
+          pixel: {
+            label: "Google Pixel / Stock Android",
+            path: "Settings → Apps → Special app access → Device & app notifications",
+            steps: ["Open Settings → Apps.", "Tap Special app access.", "Select Device & app notifications.", "Review allowed apps or toggle any app off to revoke access."],
+            note: "Only grant this permission to apps that clearly need to read incoming alerts."
+          },
+          samsung: {
+            label: "Samsung Galaxy (One UI)",
+            path: "Settings → Apps → ⋮ Menu → Special access → Notification access",
+            steps: ["Open Settings → Apps.", "Tap the three-dot menu (⋮) in the top right.", "Tap Special access → Notification access.", "Toggle apps on or off as needed."],
+            note: "On newer One UI versions this may also be labeled 'Notification read, reply & control'."
+          },
+          oneplus: {
+            label: "OnePlus / OPPO / Realme",
+            path: "Settings → Apps → Special app access → Device & app notifications",
+            steps: ["Open Settings → Apps.", "Tap Special app access.", "Tap Device & app notifications (or Notification access).", "Select an app to allow or revoke access."],
+            note: "You can also search 'Notification access' directly in Settings."
+          },
+          xiaomi: {
+            label: "Xiaomi / Redmi / POCO (HyperOS / MIUI)",
+            path: "Settings → Privacy protection → Special permissions → Device & app notifications",
+            steps: ["Open Settings.", "Tap Privacy protection (or Apps → Permissions).", "Select Special permissions → Device & app notifications.", "Read the warning dialog carefully before enabling."],
+            note: "HyperOS/MIUI displays a 10-second countdown warning before granting this permission."
+          },
+          motorola: {
+            label: "Motorola (My UX / Hello UI)",
+            path: "Settings → Apps → Special app access → Device & app notifications",
+            steps: ["Open Settings → Apps.", "Tap Special app access.", "Tap Device & app notifications.", "Toggle individual apps on or off."],
+            note: "Review this list twice a year to revoke unused companion apps."
+          }
+        }
+      },
+      battery: {
+        title: "Disable Battery Optimization",
+        guide: "/guides/android-battery-optimization-notifications.html",
+        guideLabel: "Read the Battery Optimization guide →",
+        brands: {
+          pixel: {
+            label: "Google Pixel / Stock Android",
+            path: "Settings → Apps → See all apps → [App] → App battery usage → Unrestricted",
+            steps: ["Open Settings → Apps → See all apps.", "Select the app with delayed alerts.", "Tap App battery usage.", "Choose Unrestricted."],
+            note: "Only exempt essential real-time apps so daily battery life stays strong."
+          },
+          samsung: {
+            label: "Samsung Galaxy (One UI)",
+            path: "Settings → Apps → [App] → Battery → Unrestricted",
+            steps: ["Open Settings → Apps → choose the app → Battery → Unrestricted.", "Then go to Settings → Device care → Battery → Background usage limits.", "Tap Never auto sleeping apps.", "Tap + and add the app."],
+            note: "Both steps matter on Samsung because 'Deep sleeping apps' overrides standard settings."
+          },
+          oneplus: {
+            label: "OnePlus / OPPO / Realme",
+            path: "Settings → Apps → App management → [App] → Battery usage → Allow background activity",
+            steps: ["Long-press the app icon and tap App info.", "Tap Battery usage.", "Turn on Allow background activity.", "Turn on Allow auto-launch if visible."],
+            note: "Locking the app card in Recent Apps also helps prevent task killers from closing it."
+          },
+          xiaomi: {
+            label: "Xiaomi / Redmi / POCO (HyperOS / MIUI)",
+            path: "Settings → Apps → Manage apps → [App] → Battery saver → No restrictions",
+            steps: ["Open Settings → Apps → Manage apps.", "Select the app.", "Toggle Autostart On.", "Tap Battery saver → choose No restrictions."],
+            note: "Autostart is required on most Xiaomi devices for background notification listeners."
+          },
+          motorola: {
+            label: "Motorola (My UX / Hello UI)",
+            path: "Settings → Apps → [App] → Battery → Unrestricted",
+            steps: ["Open Settings → Apps → select the app.", "Tap App battery usage (or Battery).", "Select Unrestricted."],
+            note: "Also make sure Adaptive Battery isn't stalling rarely opened utility apps."
+          }
+        }
+      },
+      lockscreen: {
+        title: "Hide Sensitive Lock-Screen Content",
+        guide: "/guides/managing-otp-notifications.html",
+        guideLabel: "Read the OTP & Lock-Screen guide →",
+        brands: {
+          pixel: {
+            label: "Google Pixel / Stock Android",
+            path: "Settings → Notifications → Notifications on lock screen",
+            steps: ["Open Settings → Notifications.", "Tap Notifications on lock screen.", "Choose 'Hide sensitive content' or 'Don't show any notifications'."],
+            note: "Great for keeping OTPs and private chat previews hidden while locked."
+          },
+          samsung: {
+            label: "Samsung Galaxy (One UI)",
+            path: "Settings → Notifications → Lock screen notifications → Hide content",
+            steps: ["Open Settings → Notifications.", "Tap Lock screen notifications.", "Choose Hide content."],
+            note: "You can also pick which specific apps are allowed to show previews on the lock screen."
+          },
+          oneplus: {
+            label: "OnePlus / OPPO / Realme",
+            path: "Settings → Notifications & status bar → Lock screen → Hide notification details",
+            steps: ["Open Settings → Notifications & status bar.", "Tap Lock screen.", "Select Lock screen notifications → Hide notification details."],
+            note: "Alerts still appear as icons/titles without exposing message text or codes."
+          },
+          xiaomi: {
+            label: "Xiaomi / Redmi / POCO (HyperOS / MIUI)",
+            path: "Settings → Notifications & Control center → Lock screen → Format",
+            steps: ["Open Settings → Notifications & Control center.", "Tap Lock screen → Format.", "Select 'Show notifications but hide contents'."],
+            note: "Menu wording may read 'Notification shade' on older MIUI versions."
+          },
+          motorola: {
+            label: "Motorola (My UX / Hello UI)",
+            path: "Settings → Notifications → Notifications on lock screen",
+            steps: ["Open Settings → Notifications.", "Tap Notifications on lock screen.", "Select 'Show alerting and silent notifications, but hide sensitive content'."],
+            note: "Changes take effect immediately the next time you lock your phone."
+          }
+        }
+      },
+      dashboard: {
+        title: "Privacy Dashboard & Permissions",
+        guide: "/guides/android-app-permissions.html",
+        guideLabel: "Read the App Permissions guide →",
+        brands: {
+          pixel: {
+            label: "Google Pixel / Stock Android",
+            path: "Settings → Security & privacy → Privacy → Privacy dashboard",
+            steps: ["Open Settings.", "Tap Security & privacy → Privacy.", "Tap Privacy dashboard.", "Select Location, Camera, or Microphone to review recent app access."],
+            note: "Shows a 24-hour or 7-day timeline of sensitive permission usage."
+          },
+          samsung: {
+            label: "Samsung Galaxy (One UI)",
+            path: "Settings → Security and privacy → Permission usage",
+            steps: ["Open Settings → Security and privacy.", "Tap Permission usage (or Privacy → View all permissions).", "Inspect which apps accessed Camera, Mic, or Location."],
+            note: "Tap any app in the timeline to revoke its permission right away."
+          },
+          oneplus: {
+            label: "OnePlus / OPPO / Realme",
+            path: "Settings → Security & privacy → Privacy dashboard",
+            steps: ["Open Settings → Security & privacy (or Privacy).", "Tap Privacy dashboard.", "Review recent access by permission type."],
+            note: "Use 'Permission manager' on the same screen to audit all apps."
+          },
+          xiaomi: {
+            label: "Xiaomi / Redmi / POCO (HyperOS / MIUI)",
+            path: "Settings → Privacy protection → Privacy dashboard",
+            steps: ["Open Settings → Privacy protection.", "Tap All permissions or Privacy dashboard.", "Inspect Camera, Microphone, and Location history."],
+            note: "Xiaomi also highlights apps running in the background with sensitive access."
+          },
+          motorola: {
+            label: "Motorola (My UX / Hello UI)",
+            path: "Settings → Security & privacy → Privacy dashboard",
+            steps: ["Open Settings → Security & privacy.", "Tap Privacy → Privacy dashboard.", "Tap any permission category to see recent usage."],
+            note: "Use Permission manager to switch non-navigation apps to Approximate location."
+          }
+        }
+      }
+    };
+
+    const brandSelect = document.getElementById("brandSelect");
+    const taskSelect = document.getElementById("taskSelect");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultPath = document.getElementById("resultPath");
+    const resultSteps = document.getElementById("resultSteps");
+    const resultGuideLink = document.getElementById("resultGuideLink");
+    const resultNote = document.getElementById("resultNote");
+    const copyPathBtn = document.getElementById("copyPathBtn");
+
+    function render() {
+      const task = DATA[taskSelect.value];
+      const info = task.brands[brandSelect.value];
+      resultTitle.textContent = `${task.title} — ${info.label}`;
+      resultPath.textContent = info.path;
+      resultSteps.innerHTML = info.steps.map(s => `<li>${s}</li>`).join("");
+      resultGuideLink.href = task.guide;
+      resultGuideLink.textContent = task.guideLabel;
+      resultNote.textContent = info.note;
+      copyPathBtn.textContent = "Copy path";
+    }
+
+    brandSelect.addEventListener("change", render);
+    taskSelect.addEventListener("change", render);
+    copyPathBtn.addEventListener("click", () => {
+      const text = resultPath.textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          copyPathBtn.textContent = "Copied ✓";
+          setTimeout(() => (copyPathBtn.textContent = "Copy path"), 1600);
+        });
+      }
+    });
+    render();
+  </script>
+</body>
+</html>

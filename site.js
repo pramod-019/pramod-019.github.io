@@ -23,4 +23,22 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".js-year").forEach(el => {
     el.textContent = new Date().getFullYear();
   });
+
+  // Reading progress bar on guide articles
+  const articleBody = document.querySelector(".article-body");
+  if (articleBody && window.location.pathname.startsWith("/guides/") && window.location.pathname !== "/guides/") {
+    const bar = document.createElement("div");
+    bar.className = "reading-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      bar.style.width = pct + "%";
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
 });
