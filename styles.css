@@ -720,6 +720,61 @@ a.feature-row:hover {
   .tool-preview-pills { justify-content: flex-start; }
 }
 
+/* App banners & galleries */
+.app-card-media {
+  display: block;
+  margin: -28px -28px 20px;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+  border-bottom: 1px solid var(--border);
+  aspect-ratio: 1200 / 628;
+  background: #0d1225;
+}
+.app-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+.app-card:hover .app-card-media img {
+  transform: scale(1.03);
+}
+.app-hero-banner {
+  margin-top: 28px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .42);
+  background: #0d1225;
+}
+.app-hero-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.app-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0 32px;
+}
+.app-gallery figure {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, .03);
+}
+.app-gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media (max-width: 760px) {
+  .app-gallery { grid-template-columns: 1fr; }
+}
+
 /* CTA & Footer */
 .cta-box {
   padding: 56px 30px;
