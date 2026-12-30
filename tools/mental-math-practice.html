@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mental Math Practice Trainer (Free Interactive Quiz) | Rai Tech Labs</title>
+  <meta name="description" content="Practice addition, subtraction, multiplication, and division with this free interactive Mental Math Trainer. Choose your difficulty, track your streak, and save your best score locally.">
+  <meta name="theme-color" content="#080b18">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://pramod-019.github.io/tools/mental-math-practice.html">
+  <meta property="og:title" content="Mental Math Practice Trainer | Rai Tech Labs">
+  <meta property="og:description" content="Interactive 10-question math practice rounds right in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pramod-019.github.io/tools/mental-math-practice.html">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .quiz-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:22px; }
+    .quiz-stat { padding:14px; border:1px solid var(--border); border-radius:14px; background:rgba(8,11,24,.55); text-align:center; }
+    .quiz-stat strong { display:block; font-size:22px; color:#fff; line-height:1.2; }
+    .quiz-stat span { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+    .quiz-stage { padding:32px 24px; border:1px solid var(--border); border-radius:20px; background:rgba(8,11,24,.7); text-align:center; }
+    .quiz-question { font-size:clamp(34px,6vw,52px); font-weight:800; letter-spacing:-1px; margin:8px 0 22px; color:#fff; }
+    .quiz-form { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    .quiz-input { width:160px; padding:13px 16px; border-radius:13px; border:1px solid var(--border); background:#0d1225; color:#fff; font:inherit; font-size:20px; font-weight:700; text-align:center; outline:none; }
+    .quiz-input:focus { border-color:rgba(149,101,255,.75); }
+    .quiz-feedback { min-height:28px; margin-top:16px; font-size:15px; font-weight:600; }
+    .quiz-feedback.ok { color:var(--green); }
+    .quiz-feedback.bad { color:#ff8fa3; }
+    @media(max-width:600px){ .quiz-stats { grid-template-columns:repeat(2,1fr); } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mental Math Practice Trainer",
+    "url": "https://pramod-019.github.io/tools/mental-math-practice.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "description": "Free browser-based mental math trainer for practicing addition, subtraction, multiplication, and division."
+  }
+  </script>
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Rai Tech Labs home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Rai Tech Labs<small>Technology &amp; Innovation</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks" type="button">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/apps/">Our Apps</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/" class="active">Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a class="button button-primary button-small" href="/apps/brainy-math.html">Brainy Math ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/tools/">Tools</a> <span>/</span> <span>Mental Math Trainer</span>
+      </nav>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> FREE INTERACTIVE TOOL</div>
+      <h1>Mental Math <span class="gradient-text">Practice Trainer.</span></h1>
+      <p class="lead">Sharpen everyday arithmetic with quick 10-question rounds. Pick your operation and difficulty level, track your streak, and beat your personal best — right in your browser.</p>
+    </div>
+  </header>
+
+  <main class="section-compact">
+    <div class="container article-wrap">
+      <section class="tool-card" aria-label="Mental math practice quiz">
+        <div class="tool-controls">
+          <div class="tool-field">
+            <label for="opSelect">Operation</label>
+            <select id="opSelect" class="tool-select">
+              <option value="mixed">Mixed (All Operations)</option>
+              <option value="add">Addition (+)</option>
+              <option value="sub">Subtraction (−)</option>
+              <option value="mul">Multiplication (×)</option>
+              <option value="div">Division (÷)</option>
+            </select>
+          </div>
+          <div class="tool-field">
+            <label for="diffSelect">Difficulty</label>
+            <select id="diffSelect" class="tool-select">
+              <option value="easy">Easy (Starter)</option>
+              <option value="medium" selected>Medium (Everyday)</option>
+              <option value="hard">Hard (Challenge)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quiz-stats">
+          <div class="quiz-stat"><strong id="statProgress">1 / 10</strong><span>Question</span></div>
+          <div class="quiz-stat"><strong id="statScore">0</strong><span>Score</span></div>
+          <div class="quiz-stat"><strong id="statStreak">0</strong><span>Streak</span></div>
+          <div class="quiz-stat"><strong id="statBest">0</strong><span>Best Round</span></div>
+        </div>
+
+        <div class="quiz-stage">
+          <div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#c9b5ff;" id="stageLabel">Solve this problem</div>
+          <div class="quiz-question" id="questionText">8 + 7 = ?</div>
+          <form class="quiz-form" id="answerForm" autocomplete="off">
+            <input type="number" inputmode="numeric" id="answerInput" class="quiz-input" placeholder="Answer" aria-label="Your answer" required>
+            <button type="submit" class="button button-primary" id="submitBtn">Check Answer</button>
+          </form>
+          <div class="quiz-feedback" id="feedback" aria-live="polite"></div>
+          <div style="margin-top:18px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="button button-secondary button-small" id="newRoundBtn">Start New Round</button>
+          </div>
+        </div>
+      </section>
+
+      <article class="article-body">
+        <h2>How to get the most out of mental math practice</h2>
+        <ul>
+          <li><strong>Start with accuracy, not speed:</strong> Notice patterns like making tens (<code>8 + 7 = 8 + 2 + 5 = 15</code>) instead of guessing quickly.</li>
+          <li><strong>Use short daily rounds:</strong> Completing one 10-question round per day builds far stronger fluency than doing 100 questions once a month.</li>
+          <li><strong>Try all three levels:</strong> Once you score 9/10 or 10/10 comfortably on Medium, step up to Hard for two-digit practice.</li>
+        </ul>
+        <p>Want structured mobile practice offline too? Explore <a href="/apps/brainy-math.html">Brainy Math</a> or read our guide on <a href="/guides/daily-math-practice-habits.html">building daily math practice habits</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">R</span><span>Rai Tech Labs<small>Technology &amp; Innovation</small></span></a>
+        <p>Independent Android apps and practical, clearly written technology guides.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="/">Home</a>
+          <a href="/apps/">Our Apps</a>
+          <a href="/guides/">Android Guides</a>
+          <a href="/tools/">Free Tools</a>
+          <a href="/about.html">About Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Support</h4>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© <span class="js-year"></span> Rai Tech Labs. All rights reserved.</div></div>
+  </footer>
+  <script src="/site.js"></script>
+  <script>
+    const TOTAL = 10;
+    const BEST_KEY = "rtl_math_best_v1";
+    const opSelect = document.getElementById("opSelect");
+    const diffSelect = document.getElementById("diffSelect");
+    const questionText = document.getElementById("questionText");
+    const stageLabel = document.getElementById("stageLabel");
+    const answerForm = document.getElementById("answerForm");
+    const answerInput = document.getElementById("answerInput");
+    const feedback = document.getElementById("feedback");
+    const statProgress = document.getElementById("statProgress");
+    const statScore = document.getElementById("statScore");
+    const statStreak = document.getElementById("statStreak");
+    const statBest = document.getElementById("statBest");
+    const submitBtn = document.getElementById("submitBtn");
+    const newRoundBtn = document.getElementById("newRoundBtn");
+
+    let qIndex = 0, score = 0, streak = 0, current = null, locked = false;
+    let best = 0;
+    try { best = Number(localStorage.getItem(BEST_KEY) || 0); } catch {}
+    statBest.textContent = best;
+
+    const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+    function makeQuestion() {
+      const diff = diffSelect.value;
+      const chosen = opSelect.value;
+      const ops = ["add", "sub", "mul", "div"];
+      const op = chosen === "mixed" ? ops[rand(0, 3)] : chosen;
+
+      const addRange = diff === "easy" ? [2, 15] : diff === "medium" ? [10, 50] : [25, 140];
+      const mulRange = diff === "easy" ? [2, 6] : diff === "medium" ? [3, 12] : [6, 18];
+
+      if (op === "add") {
+        const a = rand(...addRange), b = rand(...addRange);
+        return { text: `${a} + ${b} = ?`, ans: a + b, hint: `${a} + ${b} = ${a + b}` };
+      }
+      if (op === "sub") {
+        const a = rand(...addRange), b = rand(...addRange);
+        const hi = Math.max(a, b), lo = Math.min(a, b);
+        return { text: `${hi} − ${lo} = ?`, ans: hi - lo, hint: `${hi} − ${lo} = ${hi - lo}` };
+      }
+      if (op === "mul") {
+        const a = rand(...mulRange), b = rand(...mulRange);
+        return { text: `${a} × ${b} = ?`, ans: a * b, hint: `${a} × ${b} = ${a * b}` };
+      }
+      const divisor = rand(...mulRange);
+      const quotient = rand(diff === "easy" ? 2 : 3, diff === "hard" ? 15 : 12);
+      const dividend = divisor * quotient;
+      return { text: `${dividend} ÷ ${divisor} = ?`, ans: quotient, hint: `${divisor} × ${quotient} = ${dividend}` };
+    }
+
+    function updateStats() {
+      statProgress.textContent = `${Math.min(qIndex + 1, TOTAL)} / ${TOTAL}`;
+      statScore.textContent = score;
+      statStreak.textContent = streak;
+      statBest.textContent = best;
+    }
+
+    function nextQuestion() {
+      if (qIndex >= TOTAL) {
+        stageLabel.textContent = "Round complete!";
+        questionText.textContent = `You scored ${score} / ${TOTAL}`;
+        answerInput.style.display = "none";
+        submitBtn.style.display = "none";
+        if (score > best) {
+          best = score;
+          try { localStorage.setItem(BEST_KEY, String(best)); } catch {}
+        }
+        feedback.className = "quiz-feedback ok";
+        feedback.textContent = score >= 9 ? "Awesome fluency! Try stepping up a difficulty level." : "Nice work! Start a new round to keep your streak going.";
+        statBest.textContent = best;
+        return;
+      }
+      locked = false;
+      current = makeQuestion();
+      stageLabel.textContent = "Solve this problem";
+      questionText.textContent = current.text;
+      answerInput.value = "";
+      answerInput.style.display = "";
+      submitBtn.style.display = "";
+      answerInput.focus();
+      updateStats();
+    }
+
+    function startRound() {
+      qIndex = 0; score = 0; streak = 0;
+      feedback.textContent = "";
+      feedback.className = "quiz-feedback";
+      nextQuestion();
+    }
+
+    answerForm.addEventListener("submit", e => {
+      e.preventDefault();
+      if (locked || !current) return;
+      const val = Number(answerInput.value);
+      locked = true;
+      if (val === current.ans) {
+        score++; streak++;
+        feedback.className = "quiz-feedback ok";
+        feedback.textContent = `Correct! ${current.hint}`;
+      } else {
+        streak = 0;
+        feedback.className = "quiz-feedback bad";
+        feedback.textContent = `Not quite — ${current.hint}`;
+      }
+      qIndex++;
+      updateStats();
+      setTimeout(nextQuestion, 1050);
+    });
+
+    newRoundBtn.addEventListener("click", startRound);
+    opSelect.addEventListener("change", startRound);
+    diffSelect.addEventListener("change", startRound);
+    startRound();
+  </script>
+</body>
+</html>

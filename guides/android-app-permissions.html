@@ -61,7 +61,8 @@
             <li><a href="#categories">The three types of Android permissions</a></li>
             <li><a href="#runtime">How runtime permission prompts work</a></li>
             <li><a href="#modern-protections">One-time grants, approximate location, and auto-reset</a></li>
-            <li><a href="#developer-principles">Least-privilege design for Android developers</a></li>
+            <li><a href="#developer-principles">Least-privilege design &amp; Kotlin example</a></li>
+            <li><a href="#version-changes">Permission changes from Android 12 to 15</a></li>
             <li><a href="#audit">How to audit permissions in Privacy Dashboard</a></li>
           </ol>
         </div>
@@ -123,7 +124,37 @@
           <li>Apps should degrade gracefully when optional permissions are denied instead of crashing or blocking unrelated screens.</li>
         </ul>
 
-        <h2 id="audit">5. How to audit permissions in Privacy Dashboard</h2>
+        <h3>Modern Kotlin pattern for requesting a runtime permission</h3>
+        <p>On modern Android (AndroidX Activity Result APIs), avoid the deprecated <code>onRequestPermissionsResult</code> callback and register a typed launcher instead:</p>
+        <pre style="overflow-x:auto;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:rgba(5,7,16,.85);color:#dce2f4;font-size:13px;line-height:1.6;margin:16px 0 22px;"><code>private val requestNotificationPermission =
+    registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted -&gt;
+        if (granted) {
+            showReminderConfirmation()
+        } else {
+            showSettingsFallbackHint()
+        }
+    }
+
+fun onEnableRemindersClicked() {
+    if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.TIRAMISU) {
+        requestNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+}</code></pre>
+        <p>Two common mistakes worth avoiding in production apps:</p>
+        <ol>
+          <li><strong>Requesting permissions in <code>onCreate()</code> of the launcher Activity:</strong> Users have zero context yet and frequently tap <em>Don't allow</em> immediately. Trigger the prompt only after a user taps a button tied to that feature.</li>
+          <li><strong>Assuming a denied dialog can be shown forever:</strong> After two denials, Android treats the permission as permanently denied until the user opens <strong>App info → Permissions</strong> manually. Always offer a clear explanation and a helpful fallback path instead of looping prompts.</li>
+        </ol>
+
+        <h2 id="version-changes">5. Key permission changes from Android 12 to Android 15</h2>
+        <ul>
+          <li><strong>Android 12 (API 31):</strong> Added Approximate vs. Precise location choices, Privacy Dashboard, and Microphone/Camera indicator dots in the status bar.</li>
+          <li><strong>Android 13 (API 33):</strong> Introduced runtime <code>POST_NOTIFICATIONS</code> permission so apps must ask before posting alerts, plus granular media permissions (<code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, <code>READ_MEDIA_AUDIO</code>).</li>
+          <li><strong>Android 14 (API 34):</strong> Added <em>Select photos and videos</em> partial media access (<code>READ_MEDIA_VISUAL_USER_SELECTED</code>), allowing users to share just a few items instead of an entire gallery.</li>
+          <li><strong>Android 15 (API 35):</strong> Expanded protection around sensitive notification content (including OTP redaction on locked screens) and stricter background activity launch rules.</li>
+        </ul>
+
+        <h2 id="audit">6. How to audit permissions in Privacy Dashboard</h2>
         <p>If you want to see which apps accessed sensitive data over the last 24 hours or 7 days:</p>
         <ol>
           <li>Open <strong>Settings</strong>.</li>

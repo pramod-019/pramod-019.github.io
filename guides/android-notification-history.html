@@ -63,6 +63,9 @@
             <li><a href="#limits">Important limitations you should know</a></li>
             <li><a href="#recover-before">Can you recover a notification dismissed before enabling it?</a></li>
             <li><a href="#third-party">Built-in history vs. dedicated notification managers</a></li>
+            <li><a href="#how-android-works">Under the hood: how Android delivers &amp; clears alerts</a></li>
+            <li><a href="#oem-quirks">Manufacturer differences (Pixel, Samsung, Xiaomi, OnePlus)</a></li>
+            <li><a href="#dev-notes">Notes for Android developers</a></li>
             <li><a href="#faq">Frequently asked questions</a></li>
           </ol>
         </div>
@@ -157,9 +160,62 @@
             </tbody>
           </table>
         </div>
-        <p>If you choose to use a third-party app like <a href="https://play.google.com/store/apps/details?id=com.manager.notifyvault" target="_blank" rel="noopener noreferrer">ORBYNIQ</a>, review what data the app needs and read our companion guide on <a href="/guides/notification-access.html">what Notification Access allows on Android</a> before granting permission.</p>
+        <p>If you choose to use a third-party app like <a href="/apps/orbyniq.html">ORBYNIQ</a>, review what data the app needs and read our companion guide on <a href="/guides/notification-access.html">what Notification Access allows on Android</a> before granting permission.</p>
 
-        <h2 id="faq">6. Frequently asked questions</h2>
+        <h2 id="how-android-works">6. Under the hood: how Android delivers &amp; clears notifications</h2>
+        <p>Understanding how the operating system handles alerts explains why some notifications appear cleanly in history while others look empty, duplicated, or missing altogether.</p>
+        <ul>
+          <li><strong>Posted vs. dismissed callbacks:</strong> Every notification passes through Android's <code>NotificationManagerService</code>. When a notification arrives, active listeners receive <code>onNotificationPosted(sbn)</code>. When it is swiped away, snoozed, or canceled by the source app, listeners receive <code>onNotificationRemoved(sbn)</code>.</li>
+          <li><strong>Standard extras vs. custom layouts:</strong> Well-behaved apps populate standard extras such as <code>Notification.EXTRA_TITLE</code>, <code>Notification.EXTRA_TEXT</code>, and <code>Notification.EXTRA_BIG_TEXT</code>. Apps that render fully custom <code>RemoteViews</code> layouts sometimes leave those text fields blank, so neither Android's built-in log nor third-party apps can display the inner text reliably.</li>
+          <li><strong>Grouped summary notifications:</strong> Messaging apps frequently bundle multiple replies behind a single summary card. That is why you may see both an individual sender entry and a summary line reading <em>"4 new messages from 2 chats."</em></li>
+          <li><strong>Ongoing &amp; foreground service alerts:</strong> Alerts flagged with <code>FLAG_ONGOING_EVENT</code> (music players, active timers, VPN indicators, step counters) update frequently in place. Good history tools filter or deduplicate them so your log is not flooded with hundreds of progress updates.</li>
+        </ul>
+
+        <h2 id="oem-quirks">7. Real-world manufacturer differences (Pixel, Samsung, Xiaomi, OnePlus)</h2>
+        <p>Even on the exact same Android version, notification history behavior varies noticeably across brands:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Brand / Skin</th>
+                <th>Where to enable</th>
+                <th>Notable quirk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Google Pixel</strong></td>
+                <td>Settings → Notifications → Notification history</td>
+                <td>Cleanest layout; shows a direct "History" button at the bottom of the shade.</td>
+              </tr>
+              <tr>
+                <td><strong>Samsung One UI</strong></td>
+                <td>Settings → Notifications → Advanced settings → Notification history</td>
+                <td>Aggressive "Deep sleeping apps" lists can stop third-party notification listeners unless exempted.</td>
+              </tr>
+              <tr>
+                <td><strong>Xiaomi HyperOS / MIUI</strong></td>
+                <td>Search <code>Notification history</code> in Settings</td>
+                <td>Some regional builds hide the native shortcut; Autostart + "No restrictions" battery mode are required for listener apps.</td>
+              </tr>
+              <tr>
+                <td><strong>OnePlus / OPPO / Realme</strong></td>
+                <td>Settings → Notifications &amp; status bar → More settings</td>
+                <td>Background task cleanup can disconnect listeners after reboot unless background activity is allowed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="dev-notes">8. Notes for Android developers handling notification listeners</h2>
+        <p>If you are building your own Android utility using <code>NotificationListenerService</code>, three practical details prevent the most common production bugs:</p>
+        <ul>
+          <li><strong>Handle rebinding after app updates or force-stops:</strong> Android can unbind your service if the system reclaims memory. Checking service state when your main screen opens and reminding users about battery optimization avoids silent gaps.</li>
+          <li><strong>Deduplicate noisy updates:</strong> Use a combination of <code>sbn.packageName</code>, <code>sbn.key</code>, and normalized title/text hash within a short time window so rapidly updating downloads or typing indicators do not clutter your database.</li>
+          <li><strong>Respect privacy boundaries:</strong> Never send raw notification text off-device unnecessarily, let users exclude specific packages (such as banking apps), and provide an obvious one-tap option to clear stored history and manage storage growth.</li>
+        </ul>
+
+        <h2 id="faq">9. Frequently asked questions</h2>
         <div class="faq-list">
           <details>
             <summary>Does Notification History work when Do Not Disturb is on?</summary>

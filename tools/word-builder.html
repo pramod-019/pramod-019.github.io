@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Builder &amp; English Vocabulary Scramble | Rai Tech Labs</title>
+  <meta name="description" content="Play a free interactive English Word Builder &amp; Scramble game. Unscramble words, unlock hints, read clear definitions and example sentences, and track your solved streak.">
+  <meta name="theme-color" content="#080b18">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://pramod-019.github.io/tools/word-builder.html">
+  <meta property="og:title" content="Word Builder &amp; Vocabulary Scramble | Rai Tech Labs">
+  <meta property="og:description" content="Interactive English vocabulary practice right in your browser — companion to Word Linker.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pramod-019.github.io/tools/word-builder.html">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .wb-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:22px; }
+    .wb-stat { padding:14px; border:1px solid var(--border); border-radius:14px; background:rgba(8,11,24,.55); text-align:center; }
+    .wb-stat strong { display:block; font-size:22px; color:#fff; line-height:1.2; }
+    .wb-stat span { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+    .wb-stage { padding:32px 24px; border:1px solid var(--border); border-radius:20px; background:rgba(8,11,24,.7); text-align:center; }
+    .tiles { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:18px 0 22px; }
+    .tile { width:46px; height:52px; display:grid; place-items:center; border-radius:12px; border:1px solid rgba(149,101,255,.45); background:rgba(149,101,255,.16); color:#fff; font-size:22px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+    .wb-input { width:min(100%,260px); padding:13px 16px; border-radius:13px; border:1px solid var(--border); background:#0d1225; color:#fff; font:inherit; font-size:19px; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:2px; outline:none; }
+    .wb-input:focus { border-color:rgba(149,101,255,.75); }
+    .wb-feedback { min-height:28px; margin-top:16px; font-size:15px; }
+    .wb-meaning { margin:14px auto 0; max-width:520px; padding:14px 18px; border-radius:14px; background:rgba(99,230,190,.09); border:1px solid rgba(99,230,190,.28); font-size:14px; color:var(--text-body); text-align:left; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Word Builder & Vocabulary Scramble",
+    "url": "https://pramod-019.github.io/tools/word-builder.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "description": "Free interactive English word scramble and vocabulary learning tool."
+  }
+  </script>
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Rai Tech Labs home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Rai Tech Labs<small>Technology &amp; Innovation</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks" type="button">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/apps/">Our Apps</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/" class="active">Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a class="button button-primary button-small" href="/apps/word-linker.html">Word Linker ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/tools/">Tools</a> <span>/</span> <span>Word Builder</span>
+      </nav>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> FREE INTERACTIVE TOOL</div>
+      <h1>Word Builder <span class="gradient-text">&amp; Scramble.</span></h1>
+      <p class="lead">Unscramble the letters to uncover everyday English words. Each solved word reveals a clear definition and example sentence so the spelling and meaning stick together.</p>
+    </div>
+  </header>
+
+  <main class="section-compact">
+    <div class="container article-wrap">
+      <section class="tool-card" aria-label="Word builder vocabulary game">
+        <div class="wb-stats">
+          <div class="wb-stat"><strong id="wbSolved">0</strong><span>Words Solved</span></div>
+          <div class="wb-stat"><strong id="wbStreak">0</strong><span>Current Streak</span></div>
+          <div class="wb-stat"><strong id="wbLevel">Everyday</strong><span>Word Set</span></div>
+        </div>
+
+        <div class="wb-stage">
+          <div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#c9b5ff;">Unscramble these letters</div>
+          <div class="tiles" id="letterTiles" aria-label="Scrambled letters"></div>
+          <form id="wbForm" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;" autocomplete="off">
+            <input type="text" id="wbInput" class="wb-input" placeholder="TYPE WORD" aria-label="Your word guess" required>
+            <button type="submit" class="button button-primary">Check Word</button>
+          </form>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <button type="button" class="button button-secondary button-small" id="hintBtn">Show Hint</button>
+            <button type="button" class="button button-secondary button-small" id="skipBtn">Next Word →</button>
+          </div>
+          <div class="wb-feedback" id="wbFeedback" aria-live="polite"></div>
+          <div class="wb-meaning" id="wbMeaning" hidden></div>
+        </div>
+      </section>
+
+      <article class="article-body">
+        <h2>Why unscrambling words builds stronger spelling</h2>
+        <p>Active word puzzles force the brain to scan letter chunks, prefixes, and common vowel patterns instead of passively recognizing whole shapes. Pairing each solved word with an example sentence bridges spelling directly to real-world usage.</p>
+        <p>Enjoyed this quick exercise? Explore <a href="/apps/word-linker.html">Word Linker</a> on Android or read our guide on <a href="/guides/building-english-vocabulary-habits.html">building everyday English vocabulary habits</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">R</span><span>Rai Tech Labs<small>Technology &amp; Innovation</small></span></a>
+        <p>Independent Android apps and practical, clearly written technology guides.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="/">Home</a>
+          <a href="/apps/">Our Apps</a>
+          <a href="/guides/">Android Guides</a>
+          <a href="/tools/">Free Tools</a>
+          <a href="/about.html">About Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Support</h4>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© <span class="js-year"></span> Rai Tech Labs. All rights reserved.</div></div>
+  </footer>
+  <script src="/site.js"></script>
+  <script>
+    const WORDS = [
+      { w: "BRIGHT", level: "Starter", hint: "Full of light, or quick to learn", ex: "She had a bright idea for the science project." },
+      { w: "BRIDGE", level: "Starter", hint: "A structure that connects two sides across water", ex: "We walked across the bridge at sunset." },
+      { w: "PLANET", level: "Starter", hint: "A large world orbiting a star", ex: "Earth is the third planet from the Sun." },
+      { w: "GARDEN", level: "Starter", hint: "A place where flowers and vegetables grow", ex: "They planted tomatoes in the garden." },
+      { w: "CURIOUS", level: "Everyday", hint: "Eager to learn or know more", ex: "Curious students ask thoughtful questions." },
+      { w: "BALANCE", level: "Everyday", hint: "Keeping things steady and even", ex: "Daily habits create a healthy balance." },
+      { w: "JOURNEY", level: "Everyday", hint: "A trip or long process of growth", ex: "Learning a new skill is a rewarding journey." },
+      { w: "HARMONY", level: "Everyday", hint: "Working together peacefully or smoothly", ex: "The choir sang in perfect harmony." },
+      { w: "LIBRARY", level: "Everyday", hint: "A quiet place full of books to borrow", ex: "I borrowed three adventure books from the library." },
+      { w: "COMPASS", level: "Everyday", hint: "A tool that points north for navigation", ex: "Hikers carried a map and a compass." },
+      { w: "EXPLORE", level: "Everyday", hint: "To travel through or study something new", ex: "We love to explore new trails on weekends." },
+      { w: "INSPIRE", level: "Everyday", hint: "To fill someone with motivation or creativity", ex: "Good teachers inspire confidence in learners." },
+      { w: "COURAGE", level: "Everyday", hint: "Strength to face something difficult", ex: "It takes courage to try again after a mistake." },
+      { w: "PATTERN", level: "Everyday", hint: "A repeated design, order, or sequence", ex: "She noticed a clever pattern in the math puzzle." },
+      { w: "PATIENT", level: "Everyday", hint: "Able to wait calmly without rushing", ex: "Being patient makes practice much more enjoyable." },
+      { w: "DISCOVER", level: "Challenge", hint: "To find or notice something for the first time", ex: "Scientists discover new species every year." },
+      { w: "PRACTICE", level: "Challenge", hint: "Repeating an activity to improve skill", ex: "Short daily practice builds lasting fluency." },
+      { w: "CREATIVE", level: "Challenge", hint: "Using imagination to produce original ideas", ex: "He found a creative solution to the problem." },
+      { w: "CALENDAR", level: "Challenge", hint: "A chart showing days, weeks, and months", ex: "Mark your study dates on the calendar." },
+      { w: "ACCURATE", level: "Challenge", hint: "Correct and free from mistakes", ex: "Checking your work helps keep answers accurate." }
+    ];
+
+    const SOLVED_KEY = "rtl_wb_solved_v1";
+    let solved = 0, streak = 0, idx = -1, current = null;
+    try { solved = Number(localStorage.getItem(SOLVED_KEY) || 0); } catch {}
+
+    const tilesEl = document.getElementById("letterTiles");
+    const wbForm = document.getElementById("wbForm");
+    const wbInput = document.getElementById("wbInput");
+    const wbFeedback = document.getElementById("wbFeedback");
+    const wbMeaning = document.getElementById("wbMeaning");
+    const wbSolved = document.getElementById("wbSolved");
+    const wbStreak = document.getElementById("wbStreak");
+    const wbLevel = document.getElementById("wbLevel");
+    const hintBtn = document.getElementById("hintBtn");
+    const skipBtn = document.getElementById("skipBtn");
+
+    function scramble(word) {
+      const arr = word.split("");
+      let out = word;
+      for (let t = 0; t < 10 && out === word; t++) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        out = arr.join("");
+      }
+      return out;
+    }
+
+    function updateStats() {
+      wbSolved.textContent = solved;
+      wbStreak.textContent = streak;
+      if (current) wbLevel.textContent = current.level;
+    }
+
+    function loadNext() {
+      idx = (idx + 1) % WORDS.length;
+      current = WORDS[idx];
+      const sc = scramble(current.w);
+      tilesEl.innerHTML = sc.split("").map(ch => `<span class="tile">${ch}</span>`).join("");
+      wbInput.value = "";
+      wbFeedback.textContent = "";
+      wbFeedback.style.color = "";
+      wbMeaning.hidden = true;
+      updateStats();
+      wbInput.focus();
+    }
+
+    wbForm.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!current) return;
+      const guess = wbInput.value.trim().toUpperCase();
+      if (guess === current.w) {
+        solved++; streak++;
+        try { localStorage.setItem(SOLVED_KEY, String(solved)); } catch {}
+        wbFeedback.style.color = "var(--green)";
+        wbFeedback.textContent = `Great job! "${current.w}" is correct.`;
+        wbMeaning.hidden = false;
+        wbMeaning.innerHTML = `<strong>Meaning:</strong> ${current.hint}.<br><strong>Example:</strong> <em>${current.ex}</em>`;
+        updateStats();
+      } else {
+        streak = 0;
+        wbFeedback.style.color = "#ff8fa3";
+        wbFeedback.textContent = `Not quite — check the ${current.w.length} letters or tap "Show Hint".`;
+        updateStats();
+      }
+    });
+
+    hintBtn.addEventListener("click", () => {
+      if (!current) return;
+      wbFeedback.style.color = "#d8cbff";
+      wbFeedback.textContent = `Hint: ${current.hint} (starts with "${current.w[0]}")`;
+    });
+
+    skipBtn.addEventListener("click", loadNext);
+    // Start at a random word for freshness
+    idx = Math.floor(Math.random() * WORDS.length) - 1;
+    loadNext();
+  </script>
+</body>
+</html>
